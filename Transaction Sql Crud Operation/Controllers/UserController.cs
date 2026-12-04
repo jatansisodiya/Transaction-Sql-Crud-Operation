@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Asp.Versioning;
+using Microsoft.AspNetCore.Mvc;
 using Transaction_Sql_Crud_Operation.Models;
 using Transaction_Sql_Crud_Operation.Repositories;
 
@@ -9,6 +10,7 @@ namespace Transaction_Sql_Crud_Operation.Controllers;
 [ProducesResponseType(StatusCodes.Status200OK)]
 [ProducesResponseType(StatusCodes.Status500InternalServerError)]
 [ProducesResponseType(StatusCodes.Status400BadRequest)]
+[ApiVersion(2.0)]
 public class UserController(IUserRepository userRepository) : ControllerBase
 {
     // Case 1: Scalar value

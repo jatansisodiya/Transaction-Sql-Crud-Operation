@@ -3,6 +3,7 @@ using Message.Publish.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.OpenApi;
 using Transaction_Sql_Crud_Operation.Infrastructure;
+using Asp.Versioning;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,7 +19,7 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
 // Add services to the container.
 builder.Services.AddControllers(options =>
 {
-    options.Conventions.Add(new GlobalRoutePrefixConvention("api/v1/[controller]"));
+    options.Conventions.Add(new GlobalRoutePrefixConvention("api/v{version:apiVersion}/[controller]"));
 });
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -32,14 +33,14 @@ builder.Services.AddCommonLogger();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
-//builder.Services
-//    .AddApiVersioning(options =>
-//    {
-//        options.AssumeDefaultVersionWhenUnspecified = true;
-//        options.DefaultApiVersion = new ApiVersion(1, 0);
-//        options.ReportApiVersions = true;
-//        options.ApiVersionReader = new UrlSegmentApiVersionReader();
-//    });
+// Register API Versioning
+builder.Services.AddApiVersioning(options =>
+{
+    options.DefaultApiVersion = new ApiVersion(1, 0);
+    options.AssumeDefaultVersionWhenUnspecified = true;
+    options.ReportApiVersions = true;
+    options.ApiVersionReader = new UrlSegmentApiVersionReader();
+}).AddMvc();
 
 
 builder.Services.AddOpenApi(options =>
